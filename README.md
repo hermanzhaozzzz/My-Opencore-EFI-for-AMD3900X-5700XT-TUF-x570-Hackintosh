@@ -2,30 +2,26 @@
 
 **English** | [简体中文](README_CN.md)
 
-This is the OpenCore EFI currently running on my Ryzen 9 3900X, RX 5700 XT and
-ASUS TUF Gaming X570 desktop. It is intended for the same hardware or systems
-with a very similar configuration.
+I use OpenCore 1.0.7 RELEASE on a Ryzen 9 3900X, RX 5700 XT and ASUS TUF Gaming X570. Both branches use **`MacPro7,1`**.
 
-| OpenCore | Tested macOS | SMBIOS |
+## Choose a branch for your macOS version
+
+| Target macOS | EFI branch | Tested on this machine |
 |---|---|---|
-| **1.0.7 RELEASE** | **macOS Sequoia 15.2** | **`MacPro7,1` is required** |
+| macOS Tahoe 26 | [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master) | 26.7.4 |
+| macOS Sequoia 15 and earlier | [`sequoia-15-and-earlier`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/sequoia-15-and-earlier) | Sequoia 15.2 and 15.7.9 |
 
-Download the latest usable build from
-[Releases](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/releases).
+This is the **legacy branch for Sequoia 15 and earlier**. Follow the branch link above and copy its entire `EFI` directory, including hidden files. I have not tested every release before Sequoia.
 
 ## Before you use it
 
-1. Back up your current bootable EFI.
-2. Use [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) to generate Serial,
-   MLB, SystemUUID and ROM values for **`MacPro7,1`**, then replace the example
-   values in this repository.
-3. Use `config.plist` for normal booting. I recommend
-   [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools) for editing it.
-4. The included USB map was made for my motherboard and devices. Check it again
-   if your port layout is different.
+1. Back up your working EFI and keep a bootable fallback drive.
+2. Open `EFI/OC/config.plist` at `PlatformInfo → Generic`. Keep `SystemProductName` set to `MacPro7,1`.
+3. Use [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) to generate your own `SystemSerialNumber`, `MLB` and `SystemUUID`. Set a stable six-byte `ROM` separately. If you already use this model on the same machine, carry over your own four values.
+4. Check the configuration with [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools) and verify the USB map against your motherboard and wiring.
 
 > [!WARNING]
-> Do not reuse the public SMBIOS identity, and do not select `iMac20,2` for this build.
+> The three identifiers are blank and `ROM` contains six zero bytes. Fill in all four fields before booting.
 
 ## Why `MacPro7,1` matters
 
@@ -39,8 +35,6 @@ ran a sustained PyTorch MPS stress test on the RX 5700 XT without issues. The
 test code and results are available in the
 [PyTorch MPS tutorial](tutorial_pytorch-via-this_AMD5700xtGPU/README.md).
 
-![SMBIOS information](pictures/SMBIOSinfo.jpg)
-
 ## Hardware
 
 | Component | Model |
@@ -49,7 +43,7 @@ test code and results are available in the
 | GPU | Sapphire Radeon RX 5700 XT 8 GB NITRO+ Special Edition |
 | Motherboard | ASUS TUF Gaming X570, non-Wi-Fi edition |
 | Memory | Kingston DDR4, 16 GB × 4, 64 GB total, 2666 MHz |
-| macOS SSD | Samsung 970 EVO Plus |
+| macOS SSD | Fanxiang S790 4 TB NVMe |
 | Windows SSD | Western Digital SN550 500 GB NVMe |
 | Wi-Fi / Bluetooth | Fenvi FV-T919 |
 | Audio | Monitor audio over HDMI/DisplayPort; motherboard audio jacks also tested working |
@@ -57,7 +51,7 @@ test code and results are available in the
 | CPU cooler | NZXT Kraken X73 360 mm AIO |
 | Power supply | Seasonic GX750 750 W, 80 Plus Gold, fully modular |
 
-## Tested features
+## Sequoia test results
 
 - macOS and Windows dual boot
 - RX 5700 XT graphics acceleration
@@ -86,16 +80,7 @@ apply them again.
 
 ## macOS updates
 
-This EFI theoretically covers macOS 10.13 High Sierra through macOS 26 Tahoe,
-but the version I have fully tested is **macOS Sequoia 15.2**. For daily use, I
-recommend staying with Sonoma or Sequoia.
-
-- Minor updates within the same macOS release are reasonable to try after
-  backing up the EFI.
-- A direct major-version upgrade is not recommended; OpenCore, Kexts and OCLP
-  may all need to be updated together.
-- I recommend [`macupdatectl`](https://github.com/hermanzhaozzzz/.my_shell_envs/blob/main/bin/macupdatectl)
-  to block major upgrades while keeping security updates enabled.
+This branch retains the Sequoia drivers and OCLP instructions. Before upgrading to macOS Tahoe 26, back up your EFI, switch to [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master) and carry over your own `MacPro7,1` identity.
 
 ## Extra tutorials and tools
 
@@ -110,7 +95,7 @@ recommend staying with Sonoma or Sequoia.
 
 - Maintainer: Herman ZHAO
 - Email: hermanzhaozzzz@gmail.com
-- Last updated: August 12, 2026
+- Last updated December 17, 2026
 
 Maintaining the EFI, testing it through repeated reboots and writing the related
 tutorials all take time. If this project saved you some trouble, you are welcome

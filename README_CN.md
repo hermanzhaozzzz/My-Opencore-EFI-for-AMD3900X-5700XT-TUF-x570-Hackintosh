@@ -2,28 +2,26 @@
 
 [English](README.md) | **简体中文**
 
-这是我目前正在使用的一套 OpenCore EFI，适用于 Ryzen 9 3900X、RX 5700 XT
-和 ASUS TUF Gaming X570 这套硬件，或配置非常接近的电脑。
+这是我在 Ryzen 9 3900X、RX 5700 XT 和 ASUS TUF Gaming X570 上使用的 OpenCore 1.0.7 RELEASE 配置。两条分支都使用 **`MacPro7,1`**。
 
-| OpenCore | 实测系统 | SMBIOS |
+## 按 macOS 版本选择分支
+
+| 目标系统 | EFI 分支 | 本机实测 |
 |---|---|---|
-| **1.0.7 RELEASE** | **macOS Sequoia 15.2** | **必须使用 `MacPro7,1`** |
+| macOS Tahoe 26 | [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master) | 26.7.4 |
+| macOS Sequoia 15 及更早版本 | [`sequoia-15-and-earlier`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/sequoia-15-and-earlier) | Sequoia 15.2、15.7.9 |
 
-最新的可用版本请从 [Releases](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/releases)
-下载。
+当前页面对应 **Sequoia 15 及更早版本的旧分支**。点击上表中的分支名，下载该分支的完整 `EFI` 目录，保留点号开头的隐藏文件。早于 Sequoia 的版本没有逐一验证。
 
-## 使用前先看这里
+## 使用前的准备
 
-1. 先备份你现在能够正常启动的 EFI。
-2. 使用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 生成一套
-   **`MacPro7,1`** 的 Serial、MLB、SystemUUID 和 ROM，替换仓库中的演示值。
-3. 正常启动使用 `config.plist`；修改配置推荐使用
-   [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools)。
-4. 这套 USB 映射是按照我的主板和设备制作的。如果你的接口布局不同，请重新检查
-   USB 映射。
+1. 备份现有的可启动 EFI，保留一个可用的备用引导盘。
+2. 打开 `EFI/OC/config.plist` 的 `PlatformInfo → Generic`，保持 `SystemProductName` 为 `MacPro7,1`。
+3. 使用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 为自己的机器生成并填写 `SystemSerialNumber`、`MLB` 和 `SystemUUID`，另填入固定的 6 字节 `ROM`。已有同机型配置的用户可沿用自己原来的四项值。
+4. 用 [OCAuxiliaryTools](https://github.com/ic005k/OCAuxiliaryTools) 检查配置，核对 USB 映射是否符合自己的主板和接线。
 
 > [!WARNING]
-> 不要直接使用公开仓库中的 SMBIOS 身份，也不要为这套配置选择 `iMac20,2`。
+> 仓库中的三码留空，`ROM` 为六个零字节。请先填好这四项再启动。
 
 ## 为什么一定要用 `MacPro7,1`
 
@@ -35,8 +33,6 @@ RX 5700 XT，卡顿随即消失。
 对 RX 5700 XT 进行持续压力测试也一切正常。测试代码和结果见
 [PyTorch MPS 教程](tutorial_pytorch-via-this_AMD5700xtGPU/README_CN.md)。
 
-![SMBIOS 信息](pictures/SMBIOSinfo.jpg)
-
 ## 硬件配置
 
 | 硬件 | 型号 |
@@ -45,7 +41,7 @@ RX 5700 XT，卡顿随即消失。
 | GPU | 蓝宝石 Radeon RX 5700 XT 8 GB 超白金极光特别版 |
 | 主板 | ASUS TUF Gaming X570，无 Wi-Fi 版 |
 | 内存 | 金士顿 DDR4，16 GB × 4，共 64 GB，2666 MHz |
-| macOS 固态硬盘 | 三星 970 EVO Plus |
+| macOS 固态硬盘 | 梵想 S790 4 TB（NVMe） |
 | Windows 固态硬盘 | 西部数据 SN550 500 GB NVMe |
 | Wi-Fi / 蓝牙 | 奋威 FV-T919 |
 | 声音 | 显示器通过 HDMI/DisplayPort 外接音频；主板音频接口也已测试可用 |
@@ -53,7 +49,7 @@ RX 5700 XT，卡顿随即消失。
 | CPU 水冷 | 恩杰 NZXT Kraken X73 360 mm |
 | 电源 | 海韵 GX750 750 W，金牌全模组 |
 
-## 已测试功能
+## Sequoia 测试记录
 
 - macOS 与 Windows 双系统启动
 - RX 5700 XT 图形加速
@@ -80,13 +76,7 @@ RX 5700 XT，卡顿随即消失。
 
 ## 系统升级建议
 
-这套 EFI 理论上覆盖 macOS 10.13 High Sierra 至 macOS 26 Tahoe，但我实际完整
-测试的是 **macOS Sequoia 15.2**，日常使用建议以 Sonoma 或 Sequoia 为主。
-
-- 同一大版本内的小版本更新可以尝试，但请先备份 EFI。
-- 不建议直接升级 macOS 大版本；OpenCore、Kext 和 OCLP 都可能需要同步更新。
-- 推荐使用 [`macupdatectl`](https://github.com/hermanzhaozzzz/.my_shell_envs/blob/main/bin/macupdatectl)
-  屏蔽大版本升级，同时保留安全更新。
+此分支保留 Sequoia 的驱动和 OCLP 使用说明。升级到 macOS Tahoe 26 时，请先备份 EFI，再切换到 [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master)，沿用自己的 `MacPro7,1` 身份。
 
 ## 额外教程福利
 
@@ -99,7 +89,7 @@ RX 5700 XT，卡顿随即消失。
 
 - 作者：Herman ZHAO
 - 邮箱：hermanzhaozzzz@gmail.com
-- 最近维护：2026 年 8 月 12 日
+- 最近维护于 2026 年 12 月 17 日
 
 整理 EFI、反复重启测试和编写教程都需要不少时间。如果这个项目帮你少走了一些
 弯路，欢迎请我喝杯咖啡。赞助完全自愿，也感谢你的使用和反馈。
