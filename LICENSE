@@ -1,26 +1,13 @@
-Repository-specific material
-============================
-
-Copyright (c) 2020-2026 Herman ZHAO
-
-The MIT License below applies only to original material in this repository to
-the extent that Herman ZHAO owns the copyright, including original
-documentation, tutorial code, and repository-specific configuration changes.
-
-It does not apply to bundled third-party binaries, firmware drivers, Kexts,
-Apple components, OpenCore resources, upstream patch data, or other material
-not owned by Herman ZHAO. Those items remain subject to their own copyright and
-license terms and are not relicensed by this repository.
-
 MIT License
-===========
+
+Copyright (c) 2020-2026 Herman ZHAO (https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of the covered original material and associated documentation files (the
-"Software"), to deal in the Software without restriction, including without
-limitation the rights to use, copy, modify, merge, publish, distribute,
-sublicense, and/or sell copies of the Software, and to permit persons to whom
-the Software is furnished to do so, subject to the following conditions:
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
