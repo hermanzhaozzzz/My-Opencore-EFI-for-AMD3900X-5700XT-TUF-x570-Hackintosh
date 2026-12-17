@@ -1,4 +1,4 @@
-# Ryzen 9 3900X + RX 5700 XT 黑苹果 EFI
+# Ryzen 9 3900X + RX 5700 XT + ASUS TUF GAMING X570-PLUS 黑苹果 EFI
 
 [English](README.md) | **简体中文**
 

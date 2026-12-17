@@ -1,4 +1,4 @@
-# Hackintosh EFI for Ryzen 9 3900X and RX 5700 XT
+# Hackintosh EFI for Ryzen 9 3900X, RX 5700 XT and ASUS TUF GAMING X570-PLUS
 
 **English** | [简体中文](README_CN.md)
 
