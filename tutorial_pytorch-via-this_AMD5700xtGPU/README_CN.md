@@ -2,31 +2,15 @@
 
 [English](README.md) | **简体中文**
 
-可以用，而且调用的就是 RX 5700 XT。
+我在 **macOS Sequoia 15.2** 上通过 PyTorch 的 MPS/Metal 后端调用了 RX 5700 XT。Ryzen 9 3900X 没有核显，这台电脑只有一张 RX 5700 XT，PyTorch 把对应的 MPS 设备显示为 `mps:0`。这套配置无需安装 CUDA 或 ROCm。
 
-在这台 Ryzen 9 3900X 黑苹果上，PyTorch 通过 macOS 的 MPS/Metal 后端使用
-RX 5700 XT。验证成功时，PyTorch 会把它显示为 `mps:0`；这台电脑没有核显，
-因此不会混淆到其他 GPU。
+## 运行 Notebook
 
-如果你只想尽快跑起来，直接打开
-[中文 Jupyter Notebook](install_pytorch_mps_rx5700xt_CN.ipynb)，选择 `uv` 或
-Conda 其中一种安装方式，然后依次运行环境检查、最小验证和性能短测。
+打开[中文 Notebook](install_pytorch_mps_rx5700xt_CN.ipynb)，从 `uv` 和 Conda 中选一种安装方式。依次检查环境、在 MPS 上计算张量的平方、运行 FP16 矩阵乘法短测。最后一节演示了如何把模型和输入移到 MPS，并介绍了显存不足或算子不受支持时的处理办法。
 
-## 本机实测结果
+环境检查要求关闭 CPU 回退。如果之前开启过，请在启动 JupyterLab 的命令前加上 `env -u PYTORCH_ENABLE_MPS_FALLBACK`。
 
-| 项目 | 结果 |
-|---|---:|
-| MPS 设备 | `mps:0`，验证通过 |
-| 短时矩阵测试 | **6.36 TFLOP/s** |
-| 五分钟压力测试平均性能 | **6.49 TFLOP/s** |
-| 压力测试 GPU 占用 | 约 95%–100% |
-| 最高 GPU Die 温度 | 97°C |
-
-压力测试期间显卡能够持续满载，说明 MPS 加速和 RX 5700 XT 工作正常。分数会受到
-后台负载、显卡频率和散热影响，不必与这里完全一致。97°C 已经偏高，长时间训练前
-建议先检查散热。
-
-## 已验证环境
+## 实测环境
 
 | 项目 | 配置 |
 |---|---|
@@ -36,20 +20,16 @@ Conda 其中一种安装方式，然后依次运行环境检查、最小验证�
 | PyTorch | 2.2.2 |
 | NumPy | 1.26.4 |
 
-这里固定使用 PyTorch 2.2.2，是因为 PyTorch 2.2.x 是最后一代提供官方 macOS
-x86_64 安装包的版本。Apple Silicon 上的新版本 PyTorch 不适用于这台 Intel
-架构的黑苹果。
+这台机器需要 macOS x86_64 版 PyTorch。2.2.x 是最后一个提供这种官方安装包的系列，所以这里固定使用 2.2.2。
 
-## Notebook 包含什么
+## Sequoia 15.2 实测结果
 
-- `uv` 和 Conda 两种互不混用的安装方式；
-- 一段可以复制到其他项目的最小 MPS 验证代码；
-- 一个几秒钟即可完成的 RX 5700 XT 性能短测；
-- 在自己的模型中把模型和数据移动到 MPS 的示例；
-- 显存不足、算子不支持和 CPU fallback 等常见问题说明。
+| 项目 | 结果 |
+|---|---:|
+| MPS 设备 | `mps:0`，验证通过 |
+| 短时矩阵测试 | **6.36 TFLOP/s** |
+| 五分钟压力测试平均性能 | **6.49 TFLOP/s** |
+| 压力测试期间的 GPU 占用率 | 约 95%–100% |
+| GPU 核心最高温度 | 97°C |
 
-正常使用直接启动 JupyterLab；只有严格验证 GPU 时，才需要用
-`env -u PYTORCH_ENABLE_MPS_FALLBACK` 临时关闭 CPU fallback。
-
-CUDA 和 ROCm 都不需要安装。在 macOS 中，PyTorch 使用 MPS/Metal 调用这张
-AMD 显卡。
+Notebook 运行的是短测。表里的五分钟数据来自另一次压力测试。后台负载、显卡频率和散热都会影响吞吐量。压测时 GPU 核心温度最高达到 **97°C**，已经偏高，长时间训练前建议先检查散热。

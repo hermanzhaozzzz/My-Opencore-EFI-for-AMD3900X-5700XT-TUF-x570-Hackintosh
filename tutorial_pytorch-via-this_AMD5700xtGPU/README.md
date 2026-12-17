@@ -1,34 +1,14 @@
-# Use the RX 5700 XT from PyTorch on macOS
+# Using the RX 5700 XT with PyTorch on macOS
 
 **English** | [简体中文](README_CN.md)
 
-Yes, it works—and PyTorch is using the RX 5700 XT.
+I ran PyTorch on a Radeon RX 5700 XT using Apple’s MPS/Metal backend on **macOS Sequoia 15.2**. The Ryzen 9 3900X has no integrated graphics, and the RX 5700 XT is the only GPU in this machine. PyTorch lists the MPS device as `mps:0`. This setup requires neither CUDA nor ROCm.
 
-On this Ryzen 9 3900X Hackintosh, PyTorch accesses the RX 5700 XT through the
-macOS MPS/Metal backend. A successful check reports the device as `mps:0`.
-Because this computer has no integrated GPU, there is no second GPU to confuse
-with that result.
+## Run the notebook
 
-For the quickest start, open the
-[English Jupyter Notebook](install_pytorch_mps_rx5700xt.ipynb), choose either
-the `uv` or Conda installation method, and run the environment check, minimal
-verification and short benchmark in order.
+Open the [English notebook](install_pytorch_mps_rx5700xt.ipynb) and choose either `uv` or Conda. Check the environment, square a tensor on MPS, then run the short FP16 matrix benchmark. The last section shows how to move a model and its inputs to MPS and what to try if you run out of memory or encounter an unsupported operation.
 
-## Results from this machine
-
-| Test | Result |
-|---|---:|
-| MPS device | Passed on `mps:0` |
-| Short matrix test | **6.36 TFLOP/s** |
-| Five-minute average | **6.49 TFLOP/s** |
-| GPU utilization during the stress test | About 95%–100% |
-| Maximum GPU die temperature | 97°C |
-
-The GPU remained fully loaded during the stress test, confirming that MPS
-acceleration and the RX 5700 XT were working correctly. Your result will vary
-with background load, GPU clocks and cooling. It does not need to match these
-numbers exactly. A 97°C die temperature is high, so check cooling before long
-training runs.
+The environment check requires CPU fallback to be off. If you previously enabled it, prefix the JupyterLab launch command with `env -u PYTORCH_ENABLE_MPS_FALLBACK`.
 
 ## Tested environment
 
@@ -40,20 +20,16 @@ training runs.
 | PyTorch | 2.2.2 |
 | NumPy | 1.26.4 |
 
-This tutorial pins PyTorch 2.2.2 because the 2.2.x line was the last to provide
-official macOS x86_64 packages. Current Apple Silicon builds are not a
-replacement for the Intel-architecture package required by this Hackintosh.
+I pinned PyTorch to 2.2.2 because 2.2.x was the last series with official macOS x86_64 packages. This machine needs the x86_64 build.
 
-## What the notebook includes
+## Results on Sequoia 15.2
 
-- separate `uv` and Conda installation methods;
-- a minimal MPS check that can be copied into another project;
-- a short RX 5700 XT benchmark that finishes in a few seconds;
-- an example of moving a model and its inputs to MPS;
-- practical notes on memory limits, unsupported operations and CPU fallback.
+| Test | Result |
+|---|---:|
+| MPS device | Passed on `mps:0` |
+| Short matrix test | **6.36 TFLOP/s** |
+| Five-minute stress test, average | **6.49 TFLOP/s** |
+| GPU utilization during the stress test | About 95%–100% |
+| Peak GPU die temperature | 97°C |
 
-Start JupyterLab normally; use `env -u PYTORCH_ENABLE_MPS_FALLBACK` only for
-strict GPU verification, where CPU fallback must be disabled.
-
-CUDA and ROCm are not required. On macOS, PyTorch uses MPS/Metal to access this
-AMD GPU.
+The notebook runs the short benchmark. The five-minute figures come from a separate stress test. Background load, clock speed and cooling affect throughput. The GPU reached **97°C** during the longer test, so check your cooling before a long training run.
