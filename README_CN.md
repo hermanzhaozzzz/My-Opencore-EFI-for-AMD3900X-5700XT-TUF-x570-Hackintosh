@@ -11,7 +11,7 @@
 | macOS Tahoe 26 | [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master) | 26.7.4 |
 | macOS Sequoia 15 及更早版本 | [`sequoia-15-and-earlier`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/sequoia-15-and-earlier) | Sequoia 15.2、15.7.9 |
 
-当前页面对应 **Sequoia 15 及更早版本的旧分支**。点击上表中的分支名，下载该分支的完整 `EFI` 目录，保留点号开头的隐藏文件。早于 Sequoia 的版本没有逐一验证。
+当前页面对应 **Tahoe 26 主分支**。点击上表中的分支名，下载该分支的完整 `EFI` 目录，保留点号开头的隐藏文件。早于 Sequoia 的版本没有逐一验证。
 
 ## 使用前的准备
 
@@ -44,39 +44,27 @@ RX 5700 XT，卡顿随即消失。
 | macOS 固态硬盘 | 梵想 S790 4 TB（NVMe） |
 | Windows 固态硬盘 | 西部数据 SN550 500 GB NVMe |
 | Wi-Fi / 蓝牙 | 奋威 FV-T919 |
-| 声音 | 显示器通过 HDMI/DisplayPort 外接音频；主板音频接口也已测试可用 |
+| 声音 | 主板后置 3.5 mm 音频输出已实测 |
 | 机箱 | 恩杰 NZXT H710i 黑红版 |
 | CPU 水冷 | 恩杰 NZXT Kraken X73 360 mm |
 | 电源 | 海韵 GX750 750 W，金牌全模组 |
 
-## Sequoia 测试记录
+## Tahoe 26.7.4 实测
 
-- macOS 与 Windows 双系统启动
-- RX 5700 XT 图形加速
-- Bilibili 视频、8 路 4K 视频同时播放和屏幕共享
-- PyTorch 通过 MPS/Metal 调用 RX 5700 XT
-- Wi-Fi、蓝牙和 AirDrop
-- USB 2.0、USB 3.0、睡眠与唤醒
-- HDMI/DisplayPort 音频和主板音频接口
+- 已通过 OpenCore 启动 macOS，选择器显示 macOS 和 Windows 11。复制 EFI 时请保留 `EFI/BOOT/.contentVisibility`，用于隐藏额外的 EFI 图标。两个系统的自定义图标和名称单独保存在各自的启动卷上。
+- 奋威 FV-T919 使用 [`SimpleBCM.kext` 1.2.1](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1) 恢复 Wi-Fi。本机在 Tahoe 下没有为 Wi-Fi 再做 OCLP 根卷补丁。
+- 主板后置 3.5 mm 音频输出使用 [`SimpleHDA.kext` 1.0.3](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.3) 和 `AppleALC.kext`，布局参数为 `alcid=7`，实测可以正常播放。
+- 沿用原来的 `USBPorts.kext` 映射。
 
-本轮测试使用 Wi-Fi，没有重新测试 Realtek 有线网卡。
+八路 4K 视频、PyTorch MPS、蓝牙、AirDrop、睡眠唤醒和显示器音频的测试记录来自旧系统。本轮没有逐项复测。旧系统上的随航和 iPhone 镜像不可用。
 
-### 已知限制
+两个驱动均来自 laobamac。第三方组件及许可说明见 [SimpleBCM](https://github.com/laobamac/SimpleBCM/blob/v1.2.1/NOTICE.md) 和 [SimpleHDA](https://github.com/laobamac/SimpleHDA/blob/v1.0.3/NOTICE.md)。
 
-- Sidecar 无法使用。
-- iPhone 镜像无法使用。
+## 从 Sequoia 迁移
 
-## Wi-Fi 与蓝牙
+先备份能启动的旧 EFI，并保留自己的 SMBIOS 身份。使用本分支的完整 EFI，迁移前核对 USB 映射和各驱动的内核版本范围。
 
-如果第一次进入 macOS 后奋威 FV-T919 无法使用，请安装
-[OpenCore Legacy Patcher](https://dortania.github.io/OpenCore-Legacy-Patcher/)，
-执行 **Post-Install Root Patch**，然后重启。
-
-系统更新可能会清除 Root Patch；遇到 Wi-Fi 或蓝牙消失时，重新执行一次即可。
-
-## 系统升级建议
-
-此分支保留 Sequoia 的驱动和 OCLP 使用说明。升级到 macOS Tahoe 26 时，请先备份 EFI，再切换到 [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master)，沿用自己的 `MacPro7,1` 身份。
+Tahoe 26 使用 Darwin 25。配置中旧版 `IOSkywalkFamily`、`IO80211FamilyLegacy`、`AirPortBrcmNIC` 和对应的系统驱动拦截规则只在 Darwin 23–24 生效。不要在 Tahoe 上手动解除这些版本限制。
 
 ## 额外教程福利
 

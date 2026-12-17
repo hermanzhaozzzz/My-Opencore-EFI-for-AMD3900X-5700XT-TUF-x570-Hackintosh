@@ -11,7 +11,7 @@ I use OpenCore 1.0.7 RELEASE on a Ryzen 9 3900X, RX 5700 XT and ASUS TUF Gaming 
 | macOS Tahoe 26 | [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master) | 26.7.4 |
 | macOS Sequoia 15 and earlier | [`sequoia-15-and-earlier`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/sequoia-15-and-earlier) | Sequoia 15.2 and 15.7.9 |
 
-This is the **legacy branch for Sequoia 15 and earlier**. Follow the branch link above and copy its entire `EFI` directory, including hidden files. I have not tested every release before Sequoia.
+This is the **Tahoe 26 branch**. Follow the branch link above and copy its entire `EFI` directory, including hidden files. I have not tested every release before Sequoia.
 
 ## Before you use it
 
@@ -46,41 +46,27 @@ test code and results are available in the
 | macOS SSD | Fanxiang S790 4 TB NVMe |
 | Windows SSD | Western Digital SN550 500 GB NVMe |
 | Wi-Fi / Bluetooth | Fenvi FV-T919 |
-| Audio | Monitor audio over HDMI/DisplayPort; motherboard audio jacks also tested working |
+| Audio | Rear 3.5 mm motherboard output tested |
 | Case | NZXT H710i, black/red |
 | CPU cooler | NZXT Kraken X73 360 mm AIO |
 | Power supply | Seasonic GX750 750 W, 80 Plus Gold, fully modular |
 
-## Sequoia test results
+## Tested on Tahoe 26.7.4
 
-- macOS and Windows dual boot
-- RX 5700 XT graphics acceleration
-- Bilibili playback, eight simultaneous 4K videos and screen sharing
-- PyTorch on the RX 5700 XT through MPS/Metal
-- Wi-Fi, Bluetooth and AirDrop
-- USB 2.0, USB 3.0, sleep and wake
-- HDMI/DisplayPort audio and motherboard audio jacks
+- OpenCore boots macOS and displays entries for macOS and Windows 11. Keep `EFI/BOOT/.contentVisibility` when copying the EFI to hide the extra EFI entry. The custom names and icons live on the respective boot volumes.
+- The Fenvi FV-T919 connects over Wi-Fi with [`SimpleBCM.kext` 1.2.1](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1). This machine needed no OCLP root patch for Wi-Fi on Tahoe.
+- The rear 3.5 mm motherboard output plays audio with [`SimpleHDA.kext` 1.0.3](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.3) and `AppleALC.kext` with `alcid=7`.
+- The existing `USBPorts.kext` map remains in use.
 
-I used Wi-Fi during this round of testing and did not retest the Realtek wired
-network interface.
+The eight-stream 4K, PyTorch MPS, Bluetooth, AirDrop, sleep/wake and display audio results come from the previous system. I have not repeated all those tests on Tahoe. Sidecar and iPhone Mirroring were unavailable on the earlier system.
 
-### Known limitations
+Both drivers are by laobamac. See the third-party notices for [SimpleBCM](https://github.com/laobamac/SimpleBCM/blob/v1.2.1/NOTICE.md) and [SimpleHDA](https://github.com/laobamac/SimpleHDA/blob/v1.0.3/NOTICE.md).
 
-- Sidecar is unavailable.
-- iPhone Mirroring is unavailable.
+## Moving from Sequoia
 
-## Wi-Fi and Bluetooth
+Back up your working EFI and keep your SMBIOS values. Copy the complete EFI from this branch and check the USB map and kernel version limits before upgrading.
 
-If the Fenvi FV-T919 does not work after the first macOS login, install
-[OpenCore Legacy Patcher](https://dortania.github.io/OpenCore-Legacy-Patcher/),
-run **Post-Install Root Patch**, and reboot.
-
-A system update may remove the root patches. If Wi-Fi or Bluetooth disappears,
-apply them again.
-
-## macOS updates
-
-This branch retains the Sequoia drivers and OCLP instructions. Before upgrading to macOS Tahoe 26, back up your EFI, switch to [`master`](https://github.com/hermanzhaozzzz/My-Opencore-EFI-for-AMD3900X-5700XT-TUF-x570-Hackintosh/tree/master) and carry over your own `MacPro7,1` identity.
+Tahoe 26 uses Darwin 25. The legacy `IOSkywalkFamily`, `IO80211FamilyLegacy` and `AirPortBrcmNIC` entries and the matching system driver block apply only to Darwin 23–24. Keep those limits in place on Tahoe.
 
 ## Extra tutorials and tools
 
