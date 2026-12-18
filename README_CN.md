@@ -62,10 +62,28 @@
 - 已通过 OpenCore 启动 macOS，启动菜单显示 macOS 和 Windows 11。复制 EFI 时请保留 `EFI/BOOT/.contentVisibility`，用于隐藏多余的 EFI 启动项。两个系统的自定义图标和名称单独保存在各自的启动卷上。
 - 奋威 FV-T919 使用 [`SimpleBCM.kext` 1.2.1](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1) 后，Wi-Fi 恢复正常，无需用 OCLP 打根卷补丁。
 - 主板后置 3.5 mm 音频输出使用 [`SimpleHDA.kext` 1.0.3](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.3) 和 `AppleALC.kext`，布局参数为 `alcid=7`，实测可以正常播放。
+- 使用奋威 FV-T919 的蓝牙连接正品 AirPods，音乐播放和系统音量调节都正常。
 
-八路 4K 视频、PyTorch MPS、蓝牙、AirDrop、睡眠唤醒和显示器音频的测试记录来自旧系统。升级到 Tahoe 后，我没有逐项复测。旧系统上的随航和 iPhone 镜像不可用。
+八路 4K 视频、PyTorch MPS、AirDrop、睡眠唤醒和显示器音频的测试记录来自旧系统。升级到 Tahoe 后，我没有逐项复测。旧系统上的随航和 iPhone 镜像不可用。
 
 SimpleBCM 和 SimpleHDA 均由 laobamac 开发。第三方组件及许可说明见 [SimpleBCM](https://github.com/laobamac/SimpleBCM/blob/v1.2.1/NOTICE.md) 和 [SimpleHDA](https://github.com/laobamac/SimpleHDA/blob/v1.0.3/NOTICE.md)。
+
+### 拖动窗口时掉帧怎么办
+
+**先打开「系统设置 → 辅助功能 → 显示 → 降低透明度」。** 在我的 5K 主屏上，拖动窗口经过 5 个带背景模糊效果的窗口时，改善最明显。
+
+| 降低透明度 | 单窗 | 叠放 5 个背景窗口 | 超过 25 ms 的帧间隔占比（叠放 5 窗） |
+|---|---:|---:|---:|
+| 关闭 | 57.7 FPS | 48.2 FPS | 24.8% |
+| 开启 | 59.3 FPS | 60.0 FPS | 0% |
+
+- **减弱动态效果**对拖窗影响很小。开关两种设置下的帧率中位数都是 60 FPS。我保持关闭，保留原来的动画。
+- **开腾讯会议时，先缩小会议窗口或移到副屏。** 会议窗口铺满 5K 主屏时，拖窗平均只有 54.3 FPS。缩小后升到 60.0 FPS，移到副屏后主屏为 59.7 FPS。会后测了 8 段，每段 5 秒，只有第一段降到 53.6 FPS，其余都不低于 59.8 FPS。
+- **AMD 显存分配报错大概率不是主因。** 升级前的 5 份 macOS 15 备份中，4 份已有同类报错。Tahoe 上有一段 4 秒内报错 1,362 次，帧率仍有 60 FPS，另一段没有报错却降到 42.5 FPS。最慢的一段中，第一次长帧间隔比首条报错早了 1.18 秒。
+
+**刚升级时**，可以先在「活动监视器」里看看有哪些后台任务在跑，比如 Spotlight 建索引。我这台电脑后来没再改 EFI，桌面也逐渐流畅了。如果只是轻微掉帧，建议用两三天再复测，先别急着换机型或改显卡驱动。
+
+帧率通过 [`presentedTime`](https://developer.apple.com/documentation/metal/mtldrawable/presentedtime) 测得，只反映拖动窗口内的 Metal 动画。两块显示器始终保持 60 Hz 和原分辨率。
 
 ## 从 Sequoia 迁移
 

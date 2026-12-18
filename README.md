@@ -62,10 +62,28 @@ Both maps cover 21 logical ports across three controllers. I changed the connect
 - OpenCore boots macOS and displays entries for macOS and Windows 11. Keep `EFI/BOOT/.contentVisibility` when copying the EFI to hide the extra EFI entry. The custom names and icons live on the respective boot volumes.
 - Wi-Fi on the Fenvi FV-T919 works with [`SimpleBCM.kext` 1.2.1](https://github.com/laobamac/SimpleBCM/releases/tag/v1.2.1) without an OCLP root patch.
 - The rear 3.5 mm motherboard output plays audio with [`SimpleHDA.kext` 1.0.3](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.3) and `AppleALC.kext` with `alcid=7`.
+- I paired genuine AirPods over Bluetooth using the Fenvi FV-T919. Playback and macOS volume controls both worked.
 
-The eight-stream 4K, PyTorch MPS, Bluetooth, AirDrop, sleep/wake and display audio results come from the previous system. I have not repeated all those tests on Tahoe. Sidecar and iPhone Mirroring were unavailable on the earlier system.
+The eight-stream 4K, PyTorch MPS, AirDrop, sleep/wake and display audio results come from the previous system. I have not repeated all those tests on Tahoe. Sidecar and iPhone Mirroring were unavailable on the earlier system.
 
 laobamac developed SimpleBCM and SimpleHDA. See the third-party notices for [SimpleBCM](https://github.com/laobamac/SimpleBCM/blob/v1.2.1/NOTICE.md) and [SimpleHDA](https://github.com/laobamac/SimpleHDA/blob/v1.0.3/NOTICE.md).
+
+### Choppy window dragging on Tahoe
+
+**Turn on Reduce transparency** in System Settings → Accessibility → Display. On my 5K main display, the biggest improvement came when I dragged a window over five windows with blurred backgrounds.
+
+| Reduce transparency | One window | Five background windows | Frame intervals over 25 ms (five background windows) |
+|---|---:|---:|---:|
+| Off | 57.7 FPS | 48.2 FPS | 24.8% |
+| On | 59.3 FPS | 60.0 FPS | 0% |
+
+- **Reduce motion** had little effect on dragging. The median was 60 FPS with either setting. I leave it off to keep the usual animations.
+- **Tencent Meeting** filled the 5K main display during one test. Dragging averaged 54.3 FPS. Shrinking the meeting window brought it up to 60.0 FPS. Moving the meeting to the secondary display gave 59.7 FPS on the main display. After the meeting, one 5-second segment dipped to 53.6 FPS and the other seven reached at least 59.8 FPS.
+- **AMD VRAM allocation errors** are unlikely to be the main cause. Four of my five macOS 15 backups already contained these errors. On Tahoe, one 4-second run logged 1,362 errors at 60 FPS. Another fell to 42.5 FPS with no errors. In the slowest stretch, the first long frame interval preceded the first error by 1.18 seconds.
+
+**If you just upgraded**, check Activity Monitor for background tasks such as Spotlight indexing. My desktop felt smoother after a while without further EFI changes. If the slowdown is mild, give it a couple of days and test again before changing the SMBIOS or GPU drivers.
+
+I measured a Metal animation inside the moving window using [`presentedTime`](https://developer.apple.com/documentation/metal/mtldrawable/presentedtime). Both displays stayed at 60 Hz at their original resolutions. The numbers apply to the test window only.
 
 ## Moving from Sequoia
 
